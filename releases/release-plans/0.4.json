@@ -1,0 +1,3352 @@
+{
+  "metadata": {
+    "version": "0.4",
+    "priorVersion": "0.3",
+    "generatedAt": "2026-10-12 11:41",
+    "badge": "Developer Preview"
+  },
+  "vision": {
+    "summary": "OSAC 0.4 deepens the platform's storage integration, networking fabric, and metering capabilities while advancing MaaS abstraction, IAM hardening, and cross-component stabilization. Key additions include VMaaS persistent volume lifecycle, Kafka-native metering, NetApp storage onboarding, MaaS abstraction and patching, OVN EVPN VM-to-fabric bridging, and tenant-scoped service accounts and quotas. The release also invests heavily in cross-working-group E2E validation and feature stabilization across CaaS, BMaaS, and Networking to prepare the platform for broader adoption.",
+    "metrics": [
+      {
+        "num": 48,
+        "label": "Features in 0.4"
+      },
+      {
+        "num": 10,
+        "label": "Use Cases"
+      },
+      {
+        "num": 9,
+        "label": "Customer Drivers"
+      },
+      {
+        "num": 144,
+        "label": "Total Features (0.1–0.4)"
+      }
+    ]
+  },
+  "serviceMatrix": {
+    "services": [
+      "CaaS",
+      "VMaaS",
+      "BMaaS",
+      "MaaS"
+    ],
+    "rows": [
+      {
+        "dimension": "API",
+        "cells": {
+          "CaaS": [
+            {
+              "version": "0.1",
+              "isTarget": false,
+              "text": "Cluster provisioning via HyperShift + Metal3"
+            },
+            {
+              "version": "0.2",
+              "isTarget": false,
+              "text": "Managed cluster versions, scale CLI, BCM inventory"
+            },
+            {
+              "version": "0.3",
+              "isTarget": false,
+              "text": "Bare metal workers, operator catalog items, cluster status"
+            },
+            {
+              "version": "+0.4",
+              "isTarget": true,
+              "text": "Cluster upgrade, CaaS stabilization, test optimization"
+            }
+          ],
+          "VMaaS": [
+            {
+              "version": "0.1",
+              "isTarget": false,
+              "text": "VM create/delete/restart, GPU passthrough, instance types"
+            },
+            {
+              "version": "0.2",
+              "isTarget": false,
+              "text": "GPU instance types, instance type enhancements"
+            },
+            {
+              "version": "0.3",
+              "isTarget": false,
+              "text": "VM resize, Windows VM, serial console, SSH key registry"
+            },
+            {
+              "version": "+0.4",
+              "isTarget": true,
+              "text": "VMware migration MVP, volume lifecycle, multi-NIC gating"
+            }
+          ],
+          "BMaaS": [
+            {
+              "version": "0.1",
+              "isTarget": false,
+              "text": "Bare metal provisioning via MOC inventory"
+            },
+            {
+              "version": "0.2",
+              "isTarget": false,
+              "text": "Metal3 + BCM backends, OS management, instance types"
+            },
+            {
+              "version": "0.3",
+              "isTarget": false,
+              "text": "Provisioning progress visibility, catalog field governance"
+            },
+            {
+              "version": "+0.4",
+              "isTarget": true,
+              "text": "Netbox inventory, CPU arch validation, BMaaS stabilization"
+            }
+          ],
+          "MaaS": [
+            {
+              "version": "0.2",
+              "isTarget": false,
+              "text": "Automated RHAI cluster provisioning"
+            },
+            {
+              "version": "0.3",
+              "isTarget": false,
+              "text": "Cluster-as-tenant (RHAI 3.5), provisioning enhancements"
+            },
+            {
+              "version": "+0.4",
+              "isTarget": true,
+              "text": "MaaS abstraction layer, external IdP, patching/recovery"
+            }
+          ]
+        }
+      },
+      {
+        "dimension": "Networking",
+        "cells": {
+          "CaaS": [
+            {
+              "version": "0.1",
+              "isTarget": false,
+              "text": "CaaS networking via Netris fabric"
+            },
+            {
+              "version": "0.2",
+              "isTarget": false,
+              "text": "Pluggable DNS, agentless VLAN integration"
+            },
+            {
+              "version": "+0.4",
+              "isTarget": true,
+              "text": "CaaS networking API and fabric integration"
+            }
+          ],
+          "VMaaS": [
+            {
+              "version": "0.1",
+              "isTarget": false,
+              "text": "VM connectivity via networking API"
+            },
+            {
+              "version": "0.2",
+              "isTarget": false,
+              "text": "OVN-Kubernetes EVPN spike"
+            },
+            {
+              "version": "+0.4",
+              "isTarget": true,
+              "text": "OVN EVPN VM-to-fabric bridging, VMaaS fabric integration"
+            }
+          ],
+          "BMaaS": [
+            {
+              "version": "0.2",
+              "isTarget": false,
+              "text": "BMaaS networking with Netris"
+            },
+            {
+              "version": "+0.4",
+              "isTarget": true,
+              "text": "BMaaS agentless VLAN networking"
+            }
+          ],
+          "MaaS": "—"
+        }
+      },
+      {
+        "dimension": "Storage",
+        "cells": {
+          "CaaS": [
+            {
+              "version": "0.1",
+              "isTarget": false,
+              "text": "CaaS default storage provisioning"
+            }
+          ],
+          "VMaaS": [
+            {
+              "version": "0.2",
+              "isTarget": false,
+              "text": "Storage tier selection"
+            },
+            {
+              "version": "+0.4",
+              "isTarget": true,
+              "text": "Volume attach at creation, runtime attach/detach, RW/RO modes"
+            }
+          ],
+          "BMaaS": "—",
+          "MaaS": "—"
+        }
+      },
+      {
+        "dimension": "UI",
+        "cells": {
+          "CaaS": [
+            {
+              "version": "0.1",
+              "isTarget": false,
+              "text": "Cluster provisioning wizard"
+            },
+            {
+              "version": "0.3",
+              "isTarget": false,
+              "text": "Configuration wizard, catalog item UI"
+            }
+          ],
+          "VMaaS": [
+            {
+              "version": "0.2",
+              "isTarget": false,
+              "text": "VM graphical console"
+            },
+            {
+              "version": "0.3",
+              "isTarget": false,
+              "text": "Serial console, scheduled operations UI"
+            }
+          ],
+          "BMaaS": [
+            {
+              "version": "0.3",
+              "isTarget": false,
+              "text": "Provisioning progress visibility"
+            }
+          ],
+          "MaaS": "—"
+        }
+      }
+    ]
+  },
+  "useCaseCards": [
+    {
+      "key": "caas",
+      "title": "CaaS — Cluster Provisioning",
+      "items": [
+        {
+          "jira": "OSAC-1415",
+          "title": "Cluster upgrade support",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "In Review",
+          "customers": [
+            "MOC",
+            "Telenor"
+          ]
+        },
+        {
+          "jira": "OSAC-1436",
+          "title": "CaaS networking API and fabric integration",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "In Progress",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-6091",
+          "title": "CaaS test portfolio optimization",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "Planned",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-6092",
+          "title": "CaaS features stabilization",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "Planned",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-1191",
+          "title": "Cluster provisioning via HyperShift + Metal3",
+          "version": "0.1",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": [
+            "Foxconn",
+            "Telefónica"
+          ]
+        },
+        {
+          "jira": "OSAC-1310",
+          "title": "CaaS networking via Netris fabric",
+          "version": "0.1",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-1332",
+          "title": "CaaS default storage provisioning",
+          "version": "0.1",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-1269",
+          "title": "Managed cluster versions",
+          "version": "0.2",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": [
+            "Telenor"
+          ]
+        },
+        {
+          "jira": "OSAC-1311",
+          "title": "Agentless VLAN fabric and CaaS integration",
+          "version": "0.2",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-1314",
+          "title": "Pluggable DNS for CaaS provisioning",
+          "version": "0.2",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-2288",
+          "title": "CaaS scale CLI for node sets",
+          "version": "0.2",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-2435",
+          "title": "Cluster provisioning with BCM inventory",
+          "version": "0.2",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": [
+            "Foxconn",
+            "Telefónica"
+          ]
+        },
+        {
+          "jira": "OSAC-1604",
+          "title": "Cluster status reporting",
+          "version": "0.3",
+          "isTarget": false,
+          "status": "In Progress",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-2135",
+          "title": "Bare metal worker node provisioning",
+          "version": "0.3",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": [
+            "Telefónica"
+          ]
+        },
+        {
+          "jira": "OSAC-4090",
+          "title": "Operator support for CaaS catalog items",
+          "version": "0.3",
+          "isTarget": false,
+          "status": "In Progress",
+          "customers": [
+            "Telenor"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "vmaas",
+      "title": "VMaaS — VM Management",
+      "items": [
+        {
+          "jira": "OSAC-1435",
+          "title": "VMaaS networking and fabric integration",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "In Progress",
+          "customers": [
+            "Hitachi"
+          ]
+        },
+        {
+          "jira": "OSAC-4291",
+          "title": "OVN EVPN VM-to-fabric bridging",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "In Progress",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-4991",
+          "title": "VMware VM migration MVP",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "Planned",
+          "customers": [
+            "Telus"
+          ]
+        },
+        {
+          "jira": "OSAC-6121",
+          "title": "Multi-NIC gating via NetworkClass capability",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "Planned",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-1000",
+          "title": "VM GPU passthrough",
+          "version": "0.1",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-1027",
+          "title": "VM create, delete, restart",
+          "version": "0.1",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-1029",
+          "title": "Networking API: VNet, Subnet, SecurityGroup, PublicIP",
+          "version": "0.1",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": [
+            "Telefónica"
+          ]
+        },
+        {
+          "jira": "OSAC-1309",
+          "title": "VM end-to-end connectivity via networking API",
+          "version": "0.1",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-26",
+          "title": "VM workload cluster separation",
+          "version": "0.1",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-46",
+          "title": "VM instance types foundation",
+          "version": "0.1",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-1717",
+          "title": "OVN-Kubernetes EVPN investigation",
+          "version": "0.2",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-2455",
+          "title": "VM instance type enhancements",
+          "version": "0.2",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-2917",
+          "title": "GPU-enabled instance types",
+          "version": "0.2",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": [
+            "Jio",
+            "Telenor",
+            "Telus"
+          ]
+        },
+        {
+          "jira": "OSAC-970",
+          "title": "VM graphical console",
+          "version": "0.2",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-1421",
+          "title": "Cluster and VM configuration wizard",
+          "version": "0.3",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-1846",
+          "title": "VM migration capability",
+          "version": "0.3",
+          "isTarget": false,
+          "status": "Planned",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-4068",
+          "title": "VM serial console in UI",
+          "version": "0.3",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": [
+            "Telus"
+          ]
+        },
+        {
+          "jira": "OSAC-4277",
+          "title": "VM resize via instance type selection",
+          "version": "0.3",
+          "isTarget": false,
+          "status": "In Progress",
+          "customers": [
+            "Hitachi",
+            "Telus"
+          ]
+        },
+        {
+          "jira": "OSAC-4333",
+          "title": "VM scheduled operations",
+          "version": "0.3",
+          "isTarget": false,
+          "status": "Planned",
+          "customers": [
+            "Telus"
+          ]
+        },
+        {
+          "jira": "OSAC-4705",
+          "title": "Windows VM creation with Unattend.xml",
+          "version": "0.3",
+          "isTarget": false,
+          "status": "Planned",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-4876",
+          "title": "AMD hardware validation spike",
+          "version": "0.3",
+          "isTarget": false,
+          "status": "Planned",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-51",
+          "title": "Public SSH key registry",
+          "version": "0.3",
+          "isTarget": false,
+          "status": "In Review",
+          "customers": [
+            "Telefónica",
+            "Telus"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "bmaas",
+      "title": "BMaaS — Bare Metal Lifecycle",
+      "items": [
+        {
+          "jira": "OSAC-1562",
+          "title": "BMaaS agentless VLAN networking",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "In Progress",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-1610",
+          "title": "Netbox inventory support",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "In Progress",
+          "customers": [
+            "Telefónica"
+          ]
+        },
+        {
+          "jira": "OSAC-5672",
+          "title": "CPU architecture compatibility validation",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "In Progress",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-6122",
+          "title": "Cross-WG nightly E2E validation",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "Planned",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-6126",
+          "title": "Cross-component integration test gating",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "In Progress",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-6133",
+          "title": "BMaaS flows stabilization",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "Planned",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-1032",
+          "title": "Internal bare metal API (OpenStack backend)",
+          "version": "0.1",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": [
+            "Telefónica"
+          ]
+        },
+        {
+          "jira": "OSAC-1317",
+          "title": "Bare metal provisioning via MOC inventory",
+          "version": "0.1",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": [
+            "Foxconn",
+            "Telefónica"
+          ]
+        },
+        {
+          "jira": "OSAC-1201",
+          "title": "BMaaS instance types from inventory",
+          "version": "0.2",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": [
+            "Telefónica"
+          ]
+        },
+        {
+          "jira": "OSAC-1270",
+          "title": "Base OS management for bare metal",
+          "version": "0.2",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": [
+            "Telefónica"
+          ]
+        },
+        {
+          "jira": "OSAC-1339",
+          "title": "BCM inventory backend integration",
+          "version": "0.2",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": [
+            "Foxconn",
+            "Telefónica"
+          ]
+        },
+        {
+          "jira": "OSAC-1437",
+          "title": "BMaaS networking with Netris",
+          "version": "0.2",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-1543",
+          "title": "Metal3 backend integration",
+          "version": "0.2",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-2427",
+          "title": "Bare metal ordering enhancements",
+          "version": "0.2",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": [
+            "Foxconn",
+            "Telefónica"
+          ]
+        },
+        {
+          "jira": "OSAC-3254",
+          "title": "Inventory metadata in bare metal status",
+          "version": "0.2",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-3459",
+          "title": "BMaaS provisioning progress visibility",
+          "version": "0.3",
+          "isTarget": false,
+          "status": "In Progress",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-3538",
+          "title": "Catalog item field governance v2",
+          "version": "0.3",
+          "isTarget": false,
+          "status": "In Progress",
+          "customers": [
+            "Telenor"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "maas",
+      "title": "MaaS — Model as a Service",
+      "items": [
+        {
+          "jira": "OSAC-4241",
+          "title": "MaaS abstraction layer phase 1",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "In Progress",
+          "customers": [
+            "Telenor"
+          ]
+        },
+        {
+          "jira": "OSAC-4242",
+          "title": "MaaS patching, upgrading, recovery",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "Planned",
+          "customers": [
+            "Telenor"
+          ]
+        },
+        {
+          "jira": "OSAC-4243",
+          "title": "MaaS external identity provider",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "Planned",
+          "customers": [
+            "Telenor"
+          ]
+        },
+        {
+          "jira": "OSAC-4244",
+          "title": "MaaS cache salting",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "Planned",
+          "customers": [
+            "Telenor"
+          ]
+        },
+        {
+          "jira": "OSAC-4901",
+          "title": "Automated RHAI cluster provisioning (Part 1)",
+          "version": "0.2",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-4902",
+          "title": "Automated RHAI cluster provisioning (Part 2)",
+          "version": "0.2",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-4239",
+          "title": "MaaS cluster-as-tenant (RHAI 3.5 upgrade)",
+          "version": "0.3",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": [
+            "Telenor"
+          ]
+        },
+        {
+          "jira": "OSAC-4240",
+          "title": "MaaS metering phase 1",
+          "version": "0.3",
+          "isTarget": false,
+          "status": "In Progress",
+          "customers": [
+            "Telenor"
+          ]
+        },
+        {
+          "jira": "OSAC-4903",
+          "title": "RHAI cluster provisioning enhancements",
+          "version": "0.3",
+          "isTarget": false,
+          "status": "In Progress",
+          "customers": []
+        }
+      ]
+    },
+    {
+      "key": "storage",
+      "title": "Storage",
+      "items": [
+        {
+          "jira": "OSAC-2117",
+          "title": "Pure Storage FlashBlade NFS provider",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "In Progress",
+          "customers": [
+            "MOC"
+          ]
+        },
+        {
+          "jira": "OSAC-3285",
+          "title": "Storage end-to-end integration testing",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "Planned",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-3706",
+          "title": "Per-tenant storage status on Tenant CR",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "In Review",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-5813",
+          "title": "NetApp storage tenant onboarding",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "In Progress",
+          "customers": [
+            "Telus"
+          ]
+        },
+        {
+          "jira": "OSAC-5888",
+          "title": "Volume attachment at VM creation",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "In Progress",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-5889",
+          "title": "Runtime volume attach/detach",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "Planned",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-5903",
+          "title": "ReadWrite/ReadOnly volume attachment",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "Planned",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-6037",
+          "title": "Storage API for VM volume lifecycle",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "Planned",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-1001",
+          "title": "Tenant storage onboarding",
+          "version": "0.1",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-1710",
+          "title": "VM storage tier selection",
+          "version": "0.2",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-917",
+          "title": "Storage framework foundation",
+          "version": "0.2",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-1567",
+          "title": "Secret management with pluggable backends",
+          "version": "0.3",
+          "isTarget": false,
+          "status": "In Progress",
+          "customers": [
+            "MOC",
+            "Telenor"
+          ]
+        },
+        {
+          "jira": "OSAC-2872",
+          "title": "Storage control plane",
+          "version": "0.3",
+          "isTarget": false,
+          "status": "In Progress",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-3702",
+          "title": "LVMS node-local storage for single-node",
+          "version": "0.3",
+          "isTarget": false,
+          "status": "In Progress",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-4408",
+          "title": "Separate admin screens for tenant/shared ops",
+          "version": "0.3",
+          "isTarget": false,
+          "status": "Planned",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-4542",
+          "title": "Volume get/list public API",
+          "version": "0.3",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-984",
+          "title": "Standalone volume CRUD operations",
+          "version": "0.3",
+          "isTarget": false,
+          "status": "In Progress",
+          "customers": [
+            "Telus"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "networking",
+      "title": "Networking",
+      "items": [
+        {
+          "jira": "OSAC-3664",
+          "title": "Agentless VLAN fabric manager",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "In Progress",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-3851",
+          "title": "East-west Ethernet bridging for BMaaS (Phase 2)",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "In Progress",
+          "customers": [
+            "Telenor"
+          ]
+        },
+        {
+          "jira": "OSAC-5928",
+          "title": "Modular network manager contract",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "In Progress",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-6137",
+          "title": "Networking stabilization",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "In Progress",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-994",
+          "title": "Pluggable DNS backend for clusters",
+          "version": "0.1",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": [
+            "Telefónica"
+          ]
+        },
+        {
+          "jira": "OSAC-1382",
+          "title": "East-west connectivity design and API",
+          "version": "0.2",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": [
+            "Jio",
+            "Telenor"
+          ]
+        },
+        {
+          "jira": "OSAC-1434",
+          "title": "ExternalIP and NAT gateway",
+          "version": "0.2",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-2043",
+          "title": "Netris fabric manager integration",
+          "version": "0.2",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        }
+      ]
+    },
+    {
+      "key": "core",
+      "title": "Core — Multi-Tenancy & Platform",
+      "items": [
+        {
+          "jira": "OSAC-5137",
+          "title": "Tenant-scoped service accounts (OIDC)",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "Planned",
+          "customers": [
+            "Telus"
+          ]
+        },
+        {
+          "jira": "OSAC-6102",
+          "title": "Deployment with external services",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "In Progress",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-6142",
+          "title": "IAM gap analysis and stabilization",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "In Progress",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-6204",
+          "title": "Administrator-only labels and annotations",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "Planned",
+          "customers": [
+            "Telus"
+          ]
+        },
+        {
+          "jira": "OSAC-6211",
+          "title": "Read-only API permissions",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "Planned",
+          "customers": [
+            "Telus"
+          ]
+        },
+        {
+          "jira": "OSAC-63",
+          "title": "Activity and audit log API",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "Planned",
+          "customers": [
+            "Jio",
+            "MOC",
+            "NCP",
+            "Telenor",
+            "Telus"
+          ]
+        },
+        {
+          "jira": "OSAC-1002",
+          "title": "Catalog items for CaaS & VMaaS",
+          "version": "0.1",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-1192",
+          "title": "Keycloak auth, OPA RBAC, tenant model",
+          "version": "0.1",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": [
+            "Telefónica"
+          ]
+        },
+        {
+          "jira": "OSAC-1061",
+          "title": "Mandatory unique immutable resource names",
+          "version": "0.2",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-1330",
+          "title": "Type-safe resource references in API",
+          "version": "0.2",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-1531",
+          "title": "Default catalog items",
+          "version": "0.2",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-1546",
+          "title": "CLI tenancy for admin and multi-org",
+          "version": "0.2",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-1577",
+          "title": "API quality: validation, auto-gen, consistency",
+          "version": "0.2",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-1938",
+          "title": "Enhanced tenant onboarding",
+          "version": "0.2",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-2108",
+          "title": "Keycloak-only identity broker",
+          "version": "0.2",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-2992",
+          "title": "Tenant management, project scoping, RBAC v2",
+          "version": "0.2",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": [
+            "Telefónica",
+            "Telus"
+          ]
+        },
+        {
+          "jira": "OSAC-1644",
+          "title": "Cross-cluster auth and TLS trust",
+          "version": "0.3",
+          "isTarget": false,
+          "status": "In Progress",
+          "customers": [
+            "Telenor"
+          ]
+        },
+        {
+          "jira": "OSAC-2461",
+          "title": "External identity provider improvements",
+          "version": "0.3",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-2476",
+          "title": "Self-subject access review API",
+          "version": "0.3",
+          "isTarget": false,
+          "status": "In Progress",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-3046",
+          "title": "Per-service enablement toggles",
+          "version": "0.3",
+          "isTarget": false,
+          "status": "In Progress",
+          "customers": [
+            "MOC",
+            "Telenor"
+          ]
+        },
+        {
+          "jira": "OSAC-983",
+          "title": "Event distribution via message broker",
+          "version": "0.3",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": [
+            "Telenor",
+            "Telus"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "metering-quota",
+      "title": "Metering & Quota",
+      "items": [
+        {
+          "jira": "OSAC-3795",
+          "title": "BMaaS billing",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "Planned",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-3796",
+          "title": "Storage billing",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "Planned",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-3797",
+          "title": "Networking billing",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "Planned",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-4077",
+          "title": "CaaS metering with cluster status alignment",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "Planned",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-4285",
+          "title": "M360 metering integration",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "In Progress",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-4500",
+          "title": "Tenant-scoped usage quotas",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "In Progress",
+          "customers": [
+            "MOC",
+            "Telus"
+          ]
+        },
+        {
+          "jira": "OSAC-6096",
+          "title": "Kafka-native metering pipeline",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "Planned",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-985",
+          "title": "VMaaS and CaaS metering",
+          "version": "0.2",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": [
+            "MOC",
+            "Telefónica"
+          ]
+        },
+        {
+          "jira": "OSAC-2506",
+          "title": "BMaaS resource metering",
+          "version": "0.3",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-3141",
+          "title": "Block storage metering",
+          "version": "0.3",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-3145",
+          "title": "Networking resource metering",
+          "version": "0.3",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-3784",
+          "title": "Billing integration MVP",
+          "version": "0.3",
+          "isTarget": false,
+          "status": "In Progress",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-3793",
+          "title": "Catalog pricing integration",
+          "version": "0.3",
+          "isTarget": false,
+          "status": "In Progress",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-4283",
+          "title": "MaaS inference metering",
+          "version": "0.3",
+          "isTarget": false,
+          "status": "In Progress",
+          "customers": []
+        }
+      ]
+    },
+    {
+      "key": "enclave-deployment",
+      "title": "Enclave & Deployment",
+      "items": [
+        {
+          "jira": "OSAC-1018",
+          "title": "Enclave content management and upgrades",
+          "version": "0.1",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-967",
+          "title": "Enclave deployment wizard",
+          "version": "0.1",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-975",
+          "title": "Enclave bootstrap (connected mode)",
+          "version": "0.1",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-993",
+          "title": "Composable plugin system",
+          "version": "0.1",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-967",
+          "title": "Enclave deployment wizard (enhancements)",
+          "version": "0.2",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-1961",
+          "title": "Disconnected environment support",
+          "version": "0.3",
+          "isTarget": false,
+          "status": "In Progress",
+          "customers": []
+        }
+      ]
+    },
+    {
+      "key": "infrastructure",
+      "title": "Infrastructure",
+      "items": [
+        {
+          "jira": "OSAC-19",
+          "title": "Scale testing and capacity planning",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "In Progress",
+          "customers": [
+            "Telus"
+          ]
+        },
+        {
+          "jira": "OSAC-1959",
+          "title": "Productization and distribution",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "In Progress",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-5663",
+          "title": "AAP upgrade compatibility",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "Planned",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-5821",
+          "title": "CI automation platform",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "Planned",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-923",
+          "title": "API latency tracking via E2E tests",
+          "version": "+0.4",
+          "isTarget": true,
+          "status": "Planned",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-1051",
+          "title": "Helm chart packaging",
+          "version": "0.1",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-1272",
+          "title": "CI/E2E testing infrastructure",
+          "version": "0.1",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-2051",
+          "title": "Helm chart simplification and release pipeline",
+          "version": "0.2",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-2053",
+          "title": "CI modernization and quality",
+          "version": "0.2",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-1959",
+          "title": "Productization and distribution",
+          "version": "0.3",
+          "isTarget": false,
+          "status": "In Progress",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-4114",
+          "title": "OSAC reference architecture",
+          "version": "0.3",
+          "isTarget": false,
+          "status": "In Progress",
+          "customers": [
+            "AI Grid"
+          ]
+        },
+        {
+          "jira": "OSAC-4256",
+          "title": "CI automation platform",
+          "version": "0.3",
+          "isTarget": false,
+          "status": "Done ✅",
+          "customers": []
+        },
+        {
+          "jira": "OSAC-4811",
+          "title": "CI modernization and quality",
+          "version": "0.3",
+          "isTarget": false,
+          "status": "In Progress",
+          "customers": []
+        }
+      ]
+    }
+  ],
+  "customerCoverage": {
+    "ncp": [
+      {
+        "req": "CNP02",
+        "requirement": "Declarative Resource Interfaces",
+        "coverage": "Terraform provider wrapping OSAC gRPC API",
+        "version": "0.2",
+        "status": "Partial"
+      },
+      {
+        "req": "CNP05",
+        "requirement": "Tagging",
+        "coverage": "User-defined tags on all resource types",
+        "version": "0.3",
+        "status": "Partial"
+      },
+      {
+        "req": "SDN03",
+        "requirement": "Security Operations",
+        "coverage": "Audit trail for security config changes",
+        "version": "+0.4",
+        "status": "Partial"
+      },
+      {
+        "req": "SDN07",
+        "requirement": "VPC Peering",
+        "coverage": "VPC definition and peering API",
+        "version": "0.2",
+        "status": "Partial"
+      },
+      {
+        "req": "SDN09",
+        "requirement": "Network Observability",
+        "coverage": "Network config change audit trail",
+        "version": "+0.4",
+        "status": "Partial"
+      },
+      {
+        "req": "SEC04",
+        "requirement": "Authorization (RBAC)",
+        "coverage": "Tenant-scoped RBAC via Keycloak + OPA",
+        "version": "0.1",
+        "status": "Partial"
+      },
+      {
+        "req": "SEC08",
+        "requirement": "Audit Logs",
+        "coverage": "Activity and Audit Log API (OSAC-63)",
+        "version": "+0.4",
+        "status": "Partial"
+      },
+      {
+        "req": "BFX02",
+        "requirement": "Breakfix Events",
+        "coverage": "Structured event API in NVIDIA format",
+        "version": "+0.4",
+        "status": "Gap"
+      },
+      {
+        "req": "NET01",
+        "requirement": "Backend Switch Fabric API",
+        "coverage": "Unified facade across fabric types (Netris, agentless VLAN)",
+        "version": "0.2",
+        "status": "Partial"
+      },
+      {
+        "req": "CAP03",
+        "requirement": "Resource Discovery APIs",
+        "coverage": "Programmatic capacity discovery",
+        "version": "0.2",
+        "status": "Partial"
+      },
+      {
+        "req": "CAP04",
+        "requirement": "Logical Compartmentalization",
+        "coverage": "Tenant-scoped quotas (OSAC-4500)",
+        "version": "+0.4",
+        "status": "Partial"
+      },
+      {
+        "req": "CAP05",
+        "requirement": "Unified Health and Lifecycle APIs",
+        "coverage": "Aggregated health across primitives",
+        "version": "0.3",
+        "status": "Partial"
+      },
+      {
+        "req": "SLA08",
+        "requirement": "Incident Communication",
+        "coverage": "Structured maintenance notifications",
+        "version": "+0.4",
+        "status": "Partial"
+      }
+    ],
+    "byCustomer": [
+      {
+        "customer": "AI Grid",
+        "rows": [
+          {
+            "key": "OSAC-4114",
+            "feature": "OSAC reference architecture",
+            "version": "0.3",
+            "status": "In Progress"
+          }
+        ]
+      },
+      {
+        "customer": "Foxconn",
+        "rows": [
+          {
+            "key": "OSAC-1317",
+            "feature": "Bare metal provisioning via MOC inventory",
+            "version": "0.1",
+            "status": "Done ✅"
+          },
+          {
+            "key": "OSAC-1191",
+            "feature": "Cluster provisioning via HyperShift + Metal3",
+            "version": "0.1",
+            "status": "Done ✅"
+          },
+          {
+            "key": "OSAC-2435",
+            "feature": "Cluster provisioning with BCM inventory",
+            "version": "0.2",
+            "status": "Done ✅"
+          },
+          {
+            "key": "OSAC-2427",
+            "feature": "Bare metal ordering enhancements",
+            "version": "0.2",
+            "status": "Done ✅"
+          },
+          {
+            "key": "OSAC-1339",
+            "feature": "BCM inventory backend integration",
+            "version": "0.2",
+            "status": "Done ✅"
+          }
+        ]
+      },
+      {
+        "customer": "Hitachi",
+        "rows": [
+          {
+            "key": "OSAC-4277",
+            "feature": "VM resize via instance type selection",
+            "version": "0.3",
+            "status": "In Progress"
+          },
+          {
+            "key": "OSAC-1435",
+            "feature": "VMaaS networking and fabric integration",
+            "version": "+0.4",
+            "status": "In Progress"
+          }
+        ]
+      },
+      {
+        "customer": "Jio",
+        "rows": [
+          {
+            "key": "OSAC-2917",
+            "feature": "GPU-enabled instance types",
+            "version": "0.2",
+            "status": "Done ✅"
+          },
+          {
+            "key": "OSAC-1382",
+            "feature": "East-west connectivity design and API",
+            "version": "0.2",
+            "status": "Done ✅"
+          },
+          {
+            "key": "OSAC-63",
+            "feature": "Activity and audit log API",
+            "version": "+0.4",
+            "status": "Planned"
+          }
+        ]
+      },
+      {
+        "customer": "MOC",
+        "rows": [
+          {
+            "key": "OSAC-985",
+            "feature": "VMaaS and CaaS metering",
+            "version": "0.2",
+            "status": "Done ✅"
+          },
+          {
+            "key": "OSAC-3046",
+            "feature": "Per-service enablement toggles",
+            "version": "0.3",
+            "status": "In Progress"
+          },
+          {
+            "key": "OSAC-2850",
+            "feature": "Slurm cluster via BMaaS API spike",
+            "version": "0.3",
+            "status": "Done ✅"
+          },
+          {
+            "key": "OSAC-1567",
+            "feature": "Secret management with pluggable backends",
+            "version": "0.3",
+            "status": "In Progress"
+          },
+          {
+            "key": "OSAC-4500",
+            "feature": "Tenant-scoped usage quotas",
+            "version": "+0.4",
+            "status": "In Progress"
+          },
+          {
+            "key": "OSAC-2117",
+            "feature": "Pure Storage FlashBlade NFS provider",
+            "version": "+0.4",
+            "status": "In Progress"
+          },
+          {
+            "key": "OSAC-1415",
+            "feature": "Cluster upgrade support",
+            "version": "+0.4",
+            "status": "In Review"
+          },
+          {
+            "key": "OSAC-63",
+            "feature": "Activity and audit log API",
+            "version": "+0.4",
+            "status": "Planned"
+          }
+        ]
+      },
+      {
+        "customer": "Telefónica",
+        "rows": [
+          {
+            "key": "OSAC-1317",
+            "feature": "Bare metal provisioning via MOC inventory",
+            "version": "0.1",
+            "status": "Done ✅"
+          },
+          {
+            "key": "OSAC-1192",
+            "feature": "Keycloak auth, OPA RBAC, tenant model",
+            "version": "0.1",
+            "status": "Done ✅"
+          },
+          {
+            "key": "OSAC-1191",
+            "feature": "Cluster provisioning via HyperShift + Metal3",
+            "version": "0.1",
+            "status": "Done ✅"
+          },
+          {
+            "key": "OSAC-1032",
+            "feature": "Internal bare metal API (OpenStack backend)",
+            "version": "0.1",
+            "status": "Done ✅"
+          },
+          {
+            "key": "OSAC-1029",
+            "feature": "Networking API: VNet, Subnet, SecurityGroup, PublicIP",
+            "version": "0.1",
+            "status": "Done ✅"
+          },
+          {
+            "key": "OSAC-994",
+            "feature": "Pluggable DNS backend for clusters",
+            "version": "0.1",
+            "status": "Done ✅"
+          },
+          {
+            "key": "OSAC-2992",
+            "feature": "Tenant management, project scoping, RBAC v2",
+            "version": "0.2",
+            "status": "Done ✅"
+          },
+          {
+            "key": "OSAC-2435",
+            "feature": "Cluster provisioning with BCM inventory",
+            "version": "0.2",
+            "status": "Done ✅"
+          },
+          {
+            "key": "OSAC-2427",
+            "feature": "Bare metal ordering enhancements",
+            "version": "0.2",
+            "status": "Done ✅"
+          },
+          {
+            "key": "OSAC-1339",
+            "feature": "BCM inventory backend integration",
+            "version": "0.2",
+            "status": "Done ✅"
+          },
+          {
+            "key": "OSAC-1270",
+            "feature": "Base OS management for bare metal",
+            "version": "0.2",
+            "status": "Done ✅"
+          },
+          {
+            "key": "OSAC-1201",
+            "feature": "BMaaS instance types from inventory",
+            "version": "0.2",
+            "status": "Done ✅"
+          },
+          {
+            "key": "OSAC-985",
+            "feature": "VMaaS and CaaS metering",
+            "version": "0.2",
+            "status": "Done ✅"
+          },
+          {
+            "key": "OSAC-2850",
+            "feature": "Slurm cluster via BMaaS API spike",
+            "version": "0.3",
+            "status": "Done ✅"
+          },
+          {
+            "key": "OSAC-2135",
+            "feature": "Bare metal worker node provisioning",
+            "version": "0.3",
+            "status": "Done ✅"
+          },
+          {
+            "key": "OSAC-51",
+            "feature": "Public SSH key registry",
+            "version": "0.3",
+            "status": "In Review"
+          },
+          {
+            "key": "OSAC-1610",
+            "feature": "Netbox inventory support",
+            "version": "+0.4",
+            "status": "In Progress"
+          }
+        ]
+      },
+      {
+        "customer": "Telenor",
+        "rows": [
+          {
+            "key": "OSAC-2917",
+            "feature": "GPU-enabled instance types",
+            "version": "0.2",
+            "status": "Done ✅"
+          },
+          {
+            "key": "OSAC-1382",
+            "feature": "East-west connectivity design and API",
+            "version": "0.2",
+            "status": "Done ✅"
+          },
+          {
+            "key": "OSAC-1269",
+            "feature": "Managed cluster versions",
+            "version": "0.2",
+            "status": "Done ✅"
+          },
+          {
+            "key": "OSAC-4240",
+            "feature": "MaaS metering phase 1",
+            "version": "0.3",
+            "status": "In Progress"
+          },
+          {
+            "key": "OSAC-4239",
+            "feature": "MaaS cluster-as-tenant (RHAI 3.5 upgrade)",
+            "version": "0.3",
+            "status": "Done ✅"
+          },
+          {
+            "key": "OSAC-4090",
+            "feature": "Operator support for CaaS catalog items",
+            "version": "0.3",
+            "status": "In Progress"
+          },
+          {
+            "key": "OSAC-3538",
+            "feature": "Catalog item field governance v2",
+            "version": "0.3",
+            "status": "In Progress"
+          },
+          {
+            "key": "OSAC-3046",
+            "feature": "Per-service enablement toggles",
+            "version": "0.3",
+            "status": "In Progress"
+          },
+          {
+            "key": "OSAC-1644",
+            "feature": "Cross-cluster auth and TLS trust",
+            "version": "0.3",
+            "status": "In Progress"
+          },
+          {
+            "key": "OSAC-1567",
+            "feature": "Secret management with pluggable backends",
+            "version": "0.3",
+            "status": "In Progress"
+          },
+          {
+            "key": "OSAC-983",
+            "feature": "Event distribution via message broker",
+            "version": "0.3",
+            "status": "Done ✅"
+          },
+          {
+            "key": "OSAC-4244",
+            "feature": "MaaS cache salting",
+            "version": "+0.4",
+            "status": "Planned"
+          },
+          {
+            "key": "OSAC-4243",
+            "feature": "MaaS external identity provider",
+            "version": "+0.4",
+            "status": "Planned"
+          },
+          {
+            "key": "OSAC-4242",
+            "feature": "MaaS patching, upgrading, recovery",
+            "version": "+0.4",
+            "status": "Planned"
+          },
+          {
+            "key": "OSAC-4241",
+            "feature": "MaaS abstraction layer phase 1",
+            "version": "+0.4",
+            "status": "In Progress"
+          },
+          {
+            "key": "OSAC-3851",
+            "feature": "East-west Ethernet bridging for BMaaS (Phase 2)",
+            "version": "+0.4",
+            "status": "In Progress"
+          },
+          {
+            "key": "OSAC-1415",
+            "feature": "Cluster upgrade support",
+            "version": "+0.4",
+            "status": "In Review"
+          },
+          {
+            "key": "OSAC-63",
+            "feature": "Activity and audit log API",
+            "version": "+0.4",
+            "status": "Planned"
+          }
+        ]
+      },
+      {
+        "customer": "Telus",
+        "rows": [
+          {
+            "key": "OSAC-2992",
+            "feature": "Tenant management, project scoping, RBAC v2",
+            "version": "0.2",
+            "status": "Done ✅"
+          },
+          {
+            "key": "OSAC-2917",
+            "feature": "GPU-enabled instance types",
+            "version": "0.2",
+            "status": "Done ✅"
+          },
+          {
+            "key": "OSAC-4333",
+            "feature": "VM scheduled operations",
+            "version": "0.3",
+            "status": "Planned"
+          },
+          {
+            "key": "OSAC-4277",
+            "feature": "VM resize via instance type selection",
+            "version": "0.3",
+            "status": "In Progress"
+          },
+          {
+            "key": "OSAC-4068",
+            "feature": "VM serial console in UI",
+            "version": "0.3",
+            "status": "Done ✅"
+          },
+          {
+            "key": "OSAC-984",
+            "feature": "Standalone volume CRUD operations",
+            "version": "0.3",
+            "status": "In Progress"
+          },
+          {
+            "key": "OSAC-983",
+            "feature": "Event distribution via message broker",
+            "version": "0.3",
+            "status": "Done ✅"
+          },
+          {
+            "key": "OSAC-51",
+            "feature": "Public SSH key registry",
+            "version": "0.3",
+            "status": "In Review"
+          },
+          {
+            "key": "OSAC-6211",
+            "feature": "Read-only API permissions",
+            "version": "+0.4",
+            "status": "Planned"
+          },
+          {
+            "key": "OSAC-6204",
+            "feature": "Administrator-only labels and annotations",
+            "version": "+0.4",
+            "status": "Planned"
+          },
+          {
+            "key": "OSAC-5813",
+            "feature": "NetApp storage tenant onboarding",
+            "version": "+0.4",
+            "status": "In Progress"
+          },
+          {
+            "key": "OSAC-5137",
+            "feature": "Tenant-scoped service accounts (OIDC)",
+            "version": "+0.4",
+            "status": "Planned"
+          },
+          {
+            "key": "OSAC-4991",
+            "feature": "VMware VM migration MVP",
+            "version": "+0.4",
+            "status": "Planned"
+          },
+          {
+            "key": "OSAC-4500",
+            "feature": "Tenant-scoped usage quotas",
+            "version": "+0.4",
+            "status": "In Progress"
+          },
+          {
+            "key": "OSAC-63",
+            "feature": "Activity and audit log API",
+            "version": "+0.4",
+            "status": "Planned"
+          },
+          {
+            "key": "OSAC-19",
+            "feature": "Scale testing and capacity planning",
+            "version": "+0.4",
+            "status": "In Progress"
+          }
+        ]
+      }
+    ]
+  },
+  "cumulativeProgression": [
+    {
+      "useCase": "CaaS — Cluster Provisioning",
+      "versions": [
+        {
+          "version": "0.1",
+          "isTarget": false,
+          "items": [
+            {
+              "jira": "OSAC-1332",
+              "text": "CaaS default storage provisioning"
+            },
+            {
+              "jira": "OSAC-1310",
+              "text": "CaaS networking via Netris fabric"
+            },
+            {
+              "jira": "OSAC-1191",
+              "text": "Cluster provisioning via HyperShift + Metal3"
+            }
+          ]
+        },
+        {
+          "version": "0.2",
+          "isTarget": false,
+          "items": [
+            {
+              "jira": "OSAC-2435",
+              "text": "Cluster provisioning with BCM inventory"
+            },
+            {
+              "jira": "OSAC-2288",
+              "text": "CaaS scale CLI for node sets"
+            },
+            {
+              "jira": "OSAC-1314",
+              "text": "Pluggable DNS for CaaS provisioning"
+            },
+            {
+              "jira": "OSAC-1311",
+              "text": "Agentless VLAN fabric and CaaS integration"
+            },
+            {
+              "jira": "OSAC-1269",
+              "text": "Managed cluster versions"
+            }
+          ]
+        },
+        {
+          "version": "0.3",
+          "isTarget": false,
+          "items": [
+            {
+              "jira": "OSAC-4090",
+              "text": "Operator support for CaaS catalog items"
+            },
+            {
+              "jira": "OSAC-2135",
+              "text": "Bare metal worker node provisioning"
+            },
+            {
+              "jira": "OSAC-1604",
+              "text": "Cluster status reporting"
+            }
+          ]
+        },
+        {
+          "version": "+0.4",
+          "isTarget": true,
+          "items": [
+            {
+              "jira": "OSAC-6092",
+              "text": "CaaS features stabilization"
+            },
+            {
+              "jira": "OSAC-6091",
+              "text": "CaaS test portfolio optimization"
+            },
+            {
+              "jira": "OSAC-1436",
+              "text": "CaaS networking API and fabric integration"
+            },
+            {
+              "jira": "OSAC-1415",
+              "text": "Cluster upgrade support"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "useCase": "VMaaS — VM Management",
+      "versions": [
+        {
+          "version": "0.1",
+          "isTarget": false,
+          "items": [
+            {
+              "jira": "OSAC-1309",
+              "text": "VM end-to-end connectivity via networking API"
+            },
+            {
+              "jira": "OSAC-1029",
+              "text": "Networking API: VNet, Subnet, SecurityGroup, PublicIP"
+            },
+            {
+              "jira": "OSAC-1027",
+              "text": "VM create, delete, restart"
+            },
+            {
+              "jira": "OSAC-1000",
+              "text": "VM GPU passthrough"
+            },
+            {
+              "jira": "OSAC-46",
+              "text": "VM instance types foundation"
+            },
+            {
+              "jira": "OSAC-26",
+              "text": "VM workload cluster separation"
+            }
+          ]
+        },
+        {
+          "version": "0.2",
+          "isTarget": false,
+          "items": [
+            {
+              "jira": "OSAC-2917",
+              "text": "GPU-enabled instance types"
+            },
+            {
+              "jira": "OSAC-2455",
+              "text": "VM instance type enhancements"
+            },
+            {
+              "jira": "OSAC-1717",
+              "text": "OVN-Kubernetes EVPN investigation"
+            },
+            {
+              "jira": "OSAC-970",
+              "text": "VM graphical console"
+            }
+          ]
+        },
+        {
+          "version": "0.3",
+          "isTarget": false,
+          "items": [
+            {
+              "jira": "OSAC-4876",
+              "text": "AMD hardware validation spike"
+            },
+            {
+              "jira": "OSAC-4705",
+              "text": "Windows VM creation with Unattend.xml"
+            },
+            {
+              "jira": "OSAC-4333",
+              "text": "VM scheduled operations"
+            },
+            {
+              "jira": "OSAC-4277",
+              "text": "VM resize via instance type selection"
+            },
+            {
+              "jira": "OSAC-4068",
+              "text": "VM serial console in UI"
+            },
+            {
+              "jira": "OSAC-1846",
+              "text": "VM migration capability"
+            },
+            {
+              "jira": "OSAC-1421",
+              "text": "Cluster and VM configuration wizard"
+            },
+            {
+              "jira": "OSAC-51",
+              "text": "Public SSH key registry"
+            }
+          ]
+        },
+        {
+          "version": "+0.4",
+          "isTarget": true,
+          "items": [
+            {
+              "jira": "OSAC-6121",
+              "text": "Multi-NIC gating via NetworkClass capability"
+            },
+            {
+              "jira": "OSAC-4991",
+              "text": "VMware VM migration MVP"
+            },
+            {
+              "jira": "OSAC-4291",
+              "text": "OVN EVPN VM-to-fabric bridging"
+            },
+            {
+              "jira": "OSAC-1435",
+              "text": "VMaaS networking and fabric integration"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "useCase": "BMaaS — Bare Metal Lifecycle",
+      "versions": [
+        {
+          "version": "0.1",
+          "isTarget": false,
+          "items": [
+            {
+              "jira": "OSAC-1317",
+              "text": "Bare metal provisioning via MOC inventory"
+            },
+            {
+              "jira": "OSAC-1032",
+              "text": "Internal bare metal API (OpenStack backend)"
+            }
+          ]
+        },
+        {
+          "version": "0.2",
+          "isTarget": false,
+          "items": [
+            {
+              "jira": "OSAC-3254",
+              "text": "Inventory metadata in bare metal status"
+            },
+            {
+              "jira": "OSAC-2427",
+              "text": "Bare metal ordering enhancements"
+            },
+            {
+              "jira": "OSAC-1543",
+              "text": "Metal3 backend integration"
+            },
+            {
+              "jira": "OSAC-1437",
+              "text": "BMaaS networking with Netris"
+            },
+            {
+              "jira": "OSAC-1339",
+              "text": "BCM inventory backend integration"
+            },
+            {
+              "jira": "OSAC-1270",
+              "text": "Base OS management for bare metal"
+            },
+            {
+              "jira": "OSAC-1201",
+              "text": "BMaaS instance types from inventory"
+            }
+          ]
+        },
+        {
+          "version": "0.3",
+          "isTarget": false,
+          "items": [
+            {
+              "jira": "OSAC-3538",
+              "text": "Catalog item field governance v2"
+            },
+            {
+              "jira": "OSAC-3459",
+              "text": "BMaaS provisioning progress visibility"
+            }
+          ]
+        },
+        {
+          "version": "+0.4",
+          "isTarget": true,
+          "items": [
+            {
+              "jira": "OSAC-6133",
+              "text": "BMaaS flows stabilization"
+            },
+            {
+              "jira": "OSAC-6126",
+              "text": "Cross-component integration test gating"
+            },
+            {
+              "jira": "OSAC-6122",
+              "text": "Cross-WG nightly E2E validation"
+            },
+            {
+              "jira": "OSAC-5672",
+              "text": "CPU architecture compatibility validation"
+            },
+            {
+              "jira": "OSAC-1610",
+              "text": "Netbox inventory support"
+            },
+            {
+              "jira": "OSAC-1562",
+              "text": "BMaaS agentless VLAN networking"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "useCase": "MaaS — Model as a Service",
+      "versions": [
+        {
+          "version": "0.2",
+          "isTarget": false,
+          "items": [
+            {
+              "jira": "OSAC-4902",
+              "text": "Automated RHAI cluster provisioning (Part 2)"
+            },
+            {
+              "jira": "OSAC-4901",
+              "text": "Automated RHAI cluster provisioning (Part 1)"
+            }
+          ]
+        },
+        {
+          "version": "0.3",
+          "isTarget": false,
+          "items": [
+            {
+              "jira": "OSAC-4903",
+              "text": "RHAI cluster provisioning enhancements"
+            },
+            {
+              "jira": "OSAC-4240",
+              "text": "MaaS metering phase 1"
+            },
+            {
+              "jira": "OSAC-4239",
+              "text": "MaaS cluster-as-tenant (RHAI 3.5 upgrade)"
+            }
+          ]
+        },
+        {
+          "version": "+0.4",
+          "isTarget": true,
+          "items": [
+            {
+              "jira": "OSAC-4244",
+              "text": "MaaS cache salting"
+            },
+            {
+              "jira": "OSAC-4243",
+              "text": "MaaS external identity provider"
+            },
+            {
+              "jira": "OSAC-4242",
+              "text": "MaaS patching, upgrading, recovery"
+            },
+            {
+              "jira": "OSAC-4241",
+              "text": "MaaS abstraction layer phase 1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "useCase": "Storage",
+      "versions": [
+        {
+          "version": "0.1",
+          "isTarget": false,
+          "items": [
+            {
+              "jira": "OSAC-1001",
+              "text": "Tenant storage onboarding"
+            }
+          ]
+        },
+        {
+          "version": "0.2",
+          "isTarget": false,
+          "items": [
+            {
+              "jira": "OSAC-1710",
+              "text": "VM storage tier selection"
+            },
+            {
+              "jira": "OSAC-917",
+              "text": "Storage framework foundation"
+            }
+          ]
+        },
+        {
+          "version": "0.3",
+          "isTarget": false,
+          "items": [
+            {
+              "jira": "OSAC-4542",
+              "text": "Volume get/list public API"
+            },
+            {
+              "jira": "OSAC-4408",
+              "text": "Separate admin screens for tenant/shared ops"
+            },
+            {
+              "jira": "OSAC-3702",
+              "text": "LVMS node-local storage for single-node"
+            },
+            {
+              "jira": "OSAC-2872",
+              "text": "Storage control plane"
+            },
+            {
+              "jira": "OSAC-1567",
+              "text": "Secret management with pluggable backends"
+            },
+            {
+              "jira": "OSAC-984",
+              "text": "Standalone volume CRUD operations"
+            }
+          ]
+        },
+        {
+          "version": "+0.4",
+          "isTarget": true,
+          "items": [
+            {
+              "jira": "OSAC-6037",
+              "text": "Storage API for VM volume lifecycle"
+            },
+            {
+              "jira": "OSAC-5903",
+              "text": "ReadWrite/ReadOnly volume attachment"
+            },
+            {
+              "jira": "OSAC-5889",
+              "text": "Runtime volume attach/detach"
+            },
+            {
+              "jira": "OSAC-5888",
+              "text": "Volume attachment at VM creation"
+            },
+            {
+              "jira": "OSAC-5813",
+              "text": "NetApp storage tenant onboarding"
+            },
+            {
+              "jira": "OSAC-3706",
+              "text": "Per-tenant storage status on Tenant CR"
+            },
+            {
+              "jira": "OSAC-3285",
+              "text": "Storage end-to-end integration testing"
+            },
+            {
+              "jira": "OSAC-2117",
+              "text": "Pure Storage FlashBlade NFS provider"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "useCase": "Networking",
+      "versions": [
+        {
+          "version": "0.1",
+          "isTarget": false,
+          "items": [
+            {
+              "jira": "OSAC-994",
+              "text": "Pluggable DNS backend for clusters"
+            }
+          ]
+        },
+        {
+          "version": "0.2",
+          "isTarget": false,
+          "items": [
+            {
+              "jira": "OSAC-2043",
+              "text": "Netris fabric manager integration"
+            },
+            {
+              "jira": "OSAC-1434",
+              "text": "ExternalIP and NAT gateway"
+            },
+            {
+              "jira": "OSAC-1382",
+              "text": "East-west connectivity design and API"
+            }
+          ]
+        },
+        {
+          "version": "+0.4",
+          "isTarget": true,
+          "items": [
+            {
+              "jira": "OSAC-6137",
+              "text": "Networking stabilization"
+            },
+            {
+              "jira": "OSAC-5928",
+              "text": "Modular network manager contract"
+            },
+            {
+              "jira": "OSAC-3851",
+              "text": "East-west Ethernet bridging for BMaaS (Phase 2)"
+            },
+            {
+              "jira": "OSAC-3664",
+              "text": "Agentless VLAN fabric manager"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "useCase": "Core — Multi-Tenancy & Platform",
+      "versions": [
+        {
+          "version": "0.1",
+          "isTarget": false,
+          "items": [
+            {
+              "jira": "OSAC-1192",
+              "text": "Keycloak auth, OPA RBAC, tenant model"
+            },
+            {
+              "jira": "OSAC-1002",
+              "text": "Catalog items for CaaS & VMaaS"
+            }
+          ]
+        },
+        {
+          "version": "0.2",
+          "isTarget": false,
+          "items": [
+            {
+              "jira": "OSAC-2992",
+              "text": "Tenant management, project scoping, RBAC v2"
+            },
+            {
+              "jira": "OSAC-2108",
+              "text": "Keycloak-only identity broker"
+            },
+            {
+              "jira": "OSAC-1938",
+              "text": "Enhanced tenant onboarding"
+            },
+            {
+              "jira": "OSAC-1577",
+              "text": "API quality: validation, auto-gen, consistency"
+            },
+            {
+              "jira": "OSAC-1546",
+              "text": "CLI tenancy for admin and multi-org"
+            },
+            {
+              "jira": "OSAC-1531",
+              "text": "Default catalog items"
+            },
+            {
+              "jira": "OSAC-1330",
+              "text": "Type-safe resource references in API"
+            },
+            {
+              "jira": "OSAC-1061",
+              "text": "Mandatory unique immutable resource names"
+            }
+          ]
+        },
+        {
+          "version": "0.3",
+          "isTarget": false,
+          "items": [
+            {
+              "jira": "OSAC-3046",
+              "text": "Per-service enablement toggles"
+            },
+            {
+              "jira": "OSAC-2476",
+              "text": "Self-subject access review API"
+            },
+            {
+              "jira": "OSAC-2461",
+              "text": "External identity provider improvements"
+            },
+            {
+              "jira": "OSAC-1644",
+              "text": "Cross-cluster auth and TLS trust"
+            },
+            {
+              "jira": "OSAC-983",
+              "text": "Event distribution via message broker"
+            }
+          ]
+        },
+        {
+          "version": "+0.4",
+          "isTarget": true,
+          "items": [
+            {
+              "jira": "OSAC-6211",
+              "text": "Read-only API permissions"
+            },
+            {
+              "jira": "OSAC-6204",
+              "text": "Administrator-only labels and annotations"
+            },
+            {
+              "jira": "OSAC-6142",
+              "text": "IAM gap analysis and stabilization"
+            },
+            {
+              "jira": "OSAC-6102",
+              "text": "Deployment with external services"
+            },
+            {
+              "jira": "OSAC-5137",
+              "text": "Tenant-scoped service accounts (OIDC)"
+            },
+            {
+              "jira": "OSAC-63",
+              "text": "Activity and audit log API"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "useCase": "Metering & Quota",
+      "versions": [
+        {
+          "version": "0.2",
+          "isTarget": false,
+          "items": [
+            {
+              "jira": "OSAC-985",
+              "text": "VMaaS and CaaS metering"
+            }
+          ]
+        },
+        {
+          "version": "0.3",
+          "isTarget": false,
+          "items": [
+            {
+              "jira": "OSAC-4283",
+              "text": "MaaS inference metering"
+            },
+            {
+              "jira": "OSAC-3793",
+              "text": "Catalog pricing integration"
+            },
+            {
+              "jira": "OSAC-3784",
+              "text": "Billing integration MVP"
+            },
+            {
+              "jira": "OSAC-3145",
+              "text": "Networking resource metering"
+            },
+            {
+              "jira": "OSAC-3141",
+              "text": "Block storage metering"
+            },
+            {
+              "jira": "OSAC-2506",
+              "text": "BMaaS resource metering"
+            }
+          ]
+        },
+        {
+          "version": "+0.4",
+          "isTarget": true,
+          "items": [
+            {
+              "jira": "OSAC-6096",
+              "text": "Kafka-native metering pipeline"
+            },
+            {
+              "jira": "OSAC-4500",
+              "text": "Tenant-scoped usage quotas"
+            },
+            {
+              "jira": "OSAC-4285",
+              "text": "M360 metering integration"
+            },
+            {
+              "jira": "OSAC-4077",
+              "text": "CaaS metering with cluster status alignment"
+            },
+            {
+              "jira": "OSAC-3797",
+              "text": "Networking billing"
+            },
+            {
+              "jira": "OSAC-3796",
+              "text": "Storage billing"
+            },
+            {
+              "jira": "OSAC-3795",
+              "text": "BMaaS billing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "useCase": "Enclave & Deployment",
+      "versions": [
+        {
+          "version": "0.1",
+          "isTarget": false,
+          "items": [
+            {
+              "jira": "OSAC-1018",
+              "text": "Enclave content management and upgrades"
+            },
+            {
+              "jira": "OSAC-993",
+              "text": "Composable plugin system"
+            },
+            {
+              "jira": "OSAC-975",
+              "text": "Enclave bootstrap (connected mode)"
+            },
+            {
+              "jira": "OSAC-967",
+              "text": "Enclave deployment wizard"
+            }
+          ]
+        },
+        {
+          "version": "0.2",
+          "isTarget": false,
+          "items": [
+            {
+              "jira": "OSAC-967",
+              "text": "Enclave deployment wizard (enhancements)"
+            }
+          ]
+        },
+        {
+          "version": "0.3",
+          "isTarget": false,
+          "items": [
+            {
+              "jira": "OSAC-1961",
+              "text": "Disconnected environment support"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "useCase": "Infrastructure",
+      "versions": [
+        {
+          "version": "0.1",
+          "isTarget": false,
+          "items": [
+            {
+              "jira": "OSAC-1272",
+              "text": "CI/E2E testing infrastructure"
+            },
+            {
+              "jira": "OSAC-1051",
+              "text": "Helm chart packaging"
+            }
+          ]
+        },
+        {
+          "version": "0.2",
+          "isTarget": false,
+          "items": [
+            {
+              "jira": "OSAC-2053",
+              "text": "CI modernization and quality"
+            },
+            {
+              "jira": "OSAC-2051",
+              "text": "Helm chart simplification and release pipeline"
+            }
+          ]
+        },
+        {
+          "version": "0.3",
+          "isTarget": false,
+          "items": [
+            {
+              "jira": "OSAC-4811",
+              "text": "CI modernization and quality"
+            },
+            {
+              "jira": "OSAC-4256",
+              "text": "CI automation platform"
+            },
+            {
+              "jira": "OSAC-4114",
+              "text": "OSAC reference architecture"
+            },
+            {
+              "jira": "OSAC-1959",
+              "text": "Productization and distribution"
+            }
+          ]
+        },
+        {
+          "version": "+0.4",
+          "isTarget": true,
+          "items": [
+            {
+              "jira": "OSAC-5821",
+              "text": "CI automation platform"
+            },
+            {
+              "jira": "OSAC-5663",
+              "text": "AAP upgrade compatibility"
+            },
+            {
+              "jira": "OSAC-1959",
+              "text": "Productization and distribution"
+            },
+            {
+              "jira": "OSAC-923",
+              "text": "API latency tracking via E2E tests"
+            },
+            {
+              "jira": "OSAC-19",
+              "text": "Scale testing and capacity planning"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "featureInventory": [
+    {
+      "group": "CaaS — Cluster Provisioning",
+      "features": [
+        {
+          "key": "OSAC-6092",
+          "summary": "CaaS features stabilization",
+          "customers": [],
+          "status": "Planned"
+        },
+        {
+          "key": "OSAC-6091",
+          "summary": "CaaS test portfolio optimization",
+          "customers": [],
+          "status": "Planned"
+        },
+        {
+          "key": "OSAC-1436",
+          "summary": "CaaS networking API and fabric integration",
+          "customers": [],
+          "status": "In Progress"
+        },
+        {
+          "key": "OSAC-1415",
+          "summary": "Cluster upgrade support",
+          "customers": [
+            "MOC",
+            "Telenor"
+          ],
+          "status": "In Review"
+        }
+      ]
+    },
+    {
+      "group": "VMaaS — VM Management",
+      "features": [
+        {
+          "key": "OSAC-6121",
+          "summary": "Multi-NIC gating via NetworkClass capability",
+          "customers": [],
+          "status": "Planned"
+        },
+        {
+          "key": "OSAC-4991",
+          "summary": "VMware VM migration MVP",
+          "customers": [
+            "Telus"
+          ],
+          "status": "Planned"
+        },
+        {
+          "key": "OSAC-4291",
+          "summary": "OVN EVPN VM-to-fabric bridging",
+          "customers": [],
+          "status": "In Progress"
+        },
+        {
+          "key": "OSAC-1435",
+          "summary": "VMaaS networking and fabric integration",
+          "customers": [
+            "Hitachi"
+          ],
+          "status": "In Progress"
+        }
+      ]
+    },
+    {
+      "group": "BMaaS — Bare Metal Lifecycle",
+      "features": [
+        {
+          "key": "OSAC-6133",
+          "summary": "BMaaS flows stabilization",
+          "customers": [],
+          "status": "Planned"
+        },
+        {
+          "key": "OSAC-6126",
+          "summary": "Cross-component integration test gating",
+          "customers": [],
+          "status": "In Progress"
+        },
+        {
+          "key": "OSAC-6122",
+          "summary": "Cross-WG nightly E2E validation",
+          "customers": [],
+          "status": "Planned"
+        },
+        {
+          "key": "OSAC-5672",
+          "summary": "CPU architecture compatibility validation",
+          "customers": [],
+          "status": "In Progress"
+        },
+        {
+          "key": "OSAC-1610",
+          "summary": "Netbox inventory support",
+          "customers": [
+            "Telefónica"
+          ],
+          "status": "In Progress"
+        },
+        {
+          "key": "OSAC-1562",
+          "summary": "BMaaS agentless VLAN networking",
+          "customers": [],
+          "status": "In Progress"
+        }
+      ]
+    },
+    {
+      "group": "MaaS — Model as a Service",
+      "features": [
+        {
+          "key": "OSAC-4244",
+          "summary": "MaaS cache salting",
+          "customers": [
+            "Telenor"
+          ],
+          "status": "Planned"
+        },
+        {
+          "key": "OSAC-4243",
+          "summary": "MaaS external identity provider",
+          "customers": [
+            "Telenor"
+          ],
+          "status": "Planned"
+        },
+        {
+          "key": "OSAC-4242",
+          "summary": "MaaS patching, upgrading, recovery",
+          "customers": [
+            "Telenor"
+          ],
+          "status": "Planned"
+        },
+        {
+          "key": "OSAC-4241",
+          "summary": "MaaS abstraction layer phase 1",
+          "customers": [
+            "Telenor"
+          ],
+          "status": "In Progress"
+        }
+      ]
+    },
+    {
+      "group": "Storage",
+      "features": [
+        {
+          "key": "OSAC-6037",
+          "summary": "Storage API for VM volume lifecycle",
+          "customers": [],
+          "status": "Planned"
+        },
+        {
+          "key": "OSAC-5903",
+          "summary": "ReadWrite/ReadOnly volume attachment",
+          "customers": [],
+          "status": "Planned"
+        },
+        {
+          "key": "OSAC-5889",
+          "summary": "Runtime volume attach/detach",
+          "customers": [],
+          "status": "Planned"
+        },
+        {
+          "key": "OSAC-5888",
+          "summary": "Volume attachment at VM creation",
+          "customers": [],
+          "status": "In Progress"
+        },
+        {
+          "key": "OSAC-5813",
+          "summary": "NetApp storage tenant onboarding",
+          "customers": [
+            "Telus"
+          ],
+          "status": "In Progress"
+        },
+        {
+          "key": "OSAC-3706",
+          "summary": "Per-tenant storage status on Tenant CR",
+          "customers": [],
+          "status": "In Review"
+        },
+        {
+          "key": "OSAC-3285",
+          "summary": "Storage end-to-end integration testing",
+          "customers": [],
+          "status": "Planned"
+        },
+        {
+          "key": "OSAC-2117",
+          "summary": "Pure Storage FlashBlade NFS provider",
+          "customers": [
+            "MOC"
+          ],
+          "status": "In Progress"
+        }
+      ]
+    },
+    {
+      "group": "Networking",
+      "features": [
+        {
+          "key": "OSAC-6137",
+          "summary": "Networking stabilization",
+          "customers": [],
+          "status": "In Progress"
+        },
+        {
+          "key": "OSAC-5928",
+          "summary": "Modular network manager contract",
+          "customers": [],
+          "status": "In Progress"
+        },
+        {
+          "key": "OSAC-3851",
+          "summary": "East-west Ethernet bridging for BMaaS (Phase 2)",
+          "customers": [
+            "Telenor"
+          ],
+          "status": "In Progress"
+        },
+        {
+          "key": "OSAC-3664",
+          "summary": "Agentless VLAN fabric manager",
+          "customers": [],
+          "status": "In Progress"
+        }
+      ]
+    },
+    {
+      "group": "Core — Multi-Tenancy & Platform",
+      "features": [
+        {
+          "key": "OSAC-6211",
+          "summary": "Read-only API permissions",
+          "customers": [
+            "Telus"
+          ],
+          "status": "Planned"
+        },
+        {
+          "key": "OSAC-6204",
+          "summary": "Administrator-only labels and annotations",
+          "customers": [
+            "Telus"
+          ],
+          "status": "Planned"
+        },
+        {
+          "key": "OSAC-6142",
+          "summary": "IAM gap analysis and stabilization",
+          "customers": [],
+          "status": "In Progress"
+        },
+        {
+          "key": "OSAC-6102",
+          "summary": "Deployment with external services",
+          "customers": [],
+          "status": "In Progress"
+        },
+        {
+          "key": "OSAC-5137",
+          "summary": "Tenant-scoped service accounts (OIDC)",
+          "customers": [
+            "Telus"
+          ],
+          "status": "Planned"
+        },
+        {
+          "key": "OSAC-63",
+          "summary": "Activity and audit log API",
+          "customers": [
+            "Jio",
+            "MOC",
+            "NCP",
+            "Telenor",
+            "Telus"
+          ],
+          "status": "Planned"
+        }
+      ]
+    },
+    {
+      "group": "Metering & Quota",
+      "features": [
+        {
+          "key": "OSAC-6096",
+          "summary": "Kafka-native metering pipeline",
+          "customers": [],
+          "status": "Planned"
+        },
+        {
+          "key": "OSAC-4500",
+          "summary": "Tenant-scoped usage quotas",
+          "customers": [
+            "MOC",
+            "Telus"
+          ],
+          "status": "In Progress"
+        },
+        {
+          "key": "OSAC-4285",
+          "summary": "M360 metering integration",
+          "customers": [],
+          "status": "In Progress"
+        },
+        {
+          "key": "OSAC-4077",
+          "summary": "CaaS metering with cluster status alignment",
+          "customers": [],
+          "status": "Planned"
+        },
+        {
+          "key": "OSAC-3797",
+          "summary": "Networking billing",
+          "customers": [],
+          "status": "Planned"
+        },
+        {
+          "key": "OSAC-3796",
+          "summary": "Storage billing",
+          "customers": [],
+          "status": "Planned"
+        },
+        {
+          "key": "OSAC-3795",
+          "summary": "BMaaS billing",
+          "customers": [],
+          "status": "Planned"
+        }
+      ]
+    },
+    {
+      "group": "Infrastructure",
+      "features": [
+        {
+          "key": "OSAC-5821",
+          "summary": "CI automation platform",
+          "customers": [],
+          "status": "Planned"
+        },
+        {
+          "key": "OSAC-5663",
+          "summary": "AAP upgrade compatibility",
+          "customers": [],
+          "status": "Planned"
+        },
+        {
+          "key": "OSAC-1959",
+          "summary": "Productization and distribution",
+          "customers": [],
+          "status": "In Progress"
+        },
+        {
+          "key": "OSAC-923",
+          "summary": "API latency tracking via E2E tests",
+          "customers": [],
+          "status": "Planned"
+        },
+        {
+          "key": "OSAC-19",
+          "summary": "Scale testing and capacity planning",
+          "customers": [
+            "Telus"
+          ],
+          "status": "In Progress"
+        }
+      ]
+    }
+  ],
+  "notes": {
+    "needsDecomposition": [
+      {
+        "jira": "OSAC-4500",
+        "title": "Tenant-scoped usage quotas",
+        "note": "Large scope, quota enforcement needs epic breakdown"
+      },
+      {
+        "jira": "OSAC-6126",
+        "title": "Cross-component integration test gating",
+        "note": "Spans all components, needs per-component epic breakdown"
+      }
+    ],
+    "spikes": [
+      {
+        "jira": "OSAC-999",
+        "title": "NVIDIA Carbide integration spike",
+        "note": "Investigation, not a delivered capability"
+      },
+      {
+        "jira": "OSAC-2850",
+        "title": "Slurm cluster via BMaaS API spike",
+        "note": "Investigation, not a delivered capability"
+      }
+    ],
+    "backlog": []
+  }
+}
